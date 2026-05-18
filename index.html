@@ -22,8 +22,10 @@
          --shadow: 0 18px 60px rgba(0, 0, 0, 0.32);
       }
 
-      * {
-         box-sizing: border-box;
+      *,
+      *::before,
+      *::after {
+         box-sizing: inherit;
       }
 
       body {
@@ -321,10 +323,11 @@
       }
    </style>
    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2051709846132888"
-     crossorigin="anonymous"></script>
+      crossorigin="anonymous"></script>
 </head>
 
 <body>
+   <noscript>plz enable javascript</noscript>
    <header class="hero">
       <div class="shell">
          <span class="eyebrow">Browser tools, scripts, and UI labs</span>
@@ -339,8 +342,12 @@
          </div>
          <div class="stats" id="stats"></div>
       </div>
+      <div class="adsbygoogle"
+         style="display: inline-block; width: 100%; max-width: 728px; height: 50px; position: fixed; z-index: 9999; bottom: 16px; left: 50%; transform: translateX(-50%); background-color: hsla(0, 100%, 88%, 0.644) !important; border: 1px solid var(--line) !important; border-radius: 8px !important; box-shadow: var(--shadow) !important; padding: 0 !important; color: var(--text) !important; font-size: 0.875rem !important; display: flex !important; align-items: center !important; justify-content: center !important; opacity: 0.9; transition: opacity 0.3s ease;">
+         <div class="gcse-search">
+         </div>
+      </div>
    </header>
-
    <main class="shell">
       <section class="section">
          <div class="section-head">
@@ -388,6 +395,8 @@
 
    <footer class="shell">Made by HaSan1y</footer>
 
+   <script async src="https://cse.google.com/cse.js?cx=30557970acb3f4038">
+   </script>
    <script>
       const repoBase = "https://github.com/HaSan1y/-browser-tools/tree/main/";
       const downloadBase = "https://github.com/HaSan1y/-browser-tools/archive/refs/heads/main.zip";
@@ -449,19 +458,19 @@
          },
          {
             name: "Translate2CSV",
-            path: "@Browser-Extensions/Translate2CSV/",
+            path: "@Browser-Extensions/@CH@Translate2CSV/",
             description: "Extract translation-oriented page data into CSV-friendly output.",
             platforms: ["Chrome"]
          },
          {
             name: "Page Watcher",
-            path: "@Browser-Extensions/page-watcher-extension/",
+            path: "@Browser-Extensions/@CH@+@FF@/@CH@page-watcher-extension/",
             description: "Watch pages for changes from a Chromium browser.",
             platforms: ["Chrome"]
          },
          {
             name: "Firefox Page Watcher",
-            path: "@Browser-Extensions/ff-page-watcher-extension/",
+            path: "@Browser-Extensions/@CH@+@FF@/@FF@page-watcher-extension/",
             description: "Firefox build of the page watching helper.",
             platforms: ["Firefox"]
          },
@@ -470,6 +479,27 @@
             path: "@Browser-Extensions/@CH@YGO-Reveal-Alerts/",
             description: "Work-in-progress card reveal alert helper.",
             platforms: ["Chrome"],
+            badge: "WIP"
+         },
+         {
+            name: "Stabilizer Overlay",
+            path: "@Browser-Extensions/@CH@Stabilizer/",
+            description: "Work-in-progress extension for testing page stability and visual jitter reduction.",
+            platforms: ["Chrome"],
+            badge: "WIP"
+         },
+         {
+            name: "trust-checker",
+            path: "@Browser-Extensions/trust-checker/",
+            description: "Work-in-progress extension to analyze page content for potential trust and safety issues.",
+            platforms: ["Chrome"],
+            badge: ""
+         },
+         {
+            name: "VSCode Better Formatter",
+            path: "@Browser-Extensions/VScode/better-formatter",
+            description: "Work-in-progress extension to improve formatting of VSCode's web interface for better readability and scanning.",
+            platforms: ["VSCode Web"],
             badge: "WIP"
          },
       ];
