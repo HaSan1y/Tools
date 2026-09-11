@@ -1,0 +1,231 @@
+body {
+    font-family: "Inter", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    padding: 15px;
+    width: 320px;
+    background-color: #0d0408;
+    color: #ffdceb;
+    margin: 0;
+}
+
+button {
+    width: 100%;
+    padding: 10px 14px;
+    cursor: pointer;
+    margin-top: 8px;
+    background-color: #ff007f;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 0 8px rgba(255, 0, 127, 0.4);
+    transition: all 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    background-color: #ff3399;
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.8), 0 0 5px rgba(255, 0, 127, 0.5) inset;
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    background-color: #4a2b38;
+    color: #8c6a78;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+h3,
+h4 {
+    margin: 4px 0 12px;
+    color: #ff3399;
+    text-shadow: 0 0 5px rgba(255, 0, 127, 0.3);
+}
+
+.tooltip-icon {
+    font-size: 12px;
+    color: #ff66b2;
+    cursor: help;
+    margin-left: 4px;
+    opacity: 0.8;
+}
+
+#result {
+    margin-top: 12px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #fff;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.4);
+}
+
+.confidence-label {
+    font-size: 12px;
+    margin-top: 6px;
+    color: #ff99cc;
+}
+
+#siteConfigSection {
+    margin-top: 15px;
+    border-top: 1px solid rgba(255, 0, 127, 0.3);
+    padding-top: 12px;
+    background: rgba(255, 0, 127, 0.05);
+    border-radius: 8px;
+    padding: 10px;
+    box-shadow: inset 0 0 10px rgba(255, 0, 127, 0.05);
+}
+
+.status-badge {
+    font-weight: bold;
+    padding: 6px 10px;
+    border-radius: 12px;
+    display: inline-block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.status-ok {
+    color: #0f0;
+    background: rgba(0, 255, 0, 0.1);
+    border: 1px solid #0f0;
+    box-shadow: 0 0 5px rgba(0, 255, 0, 0.3);
+}
+
+.status-medium {
+    color: #ff0;
+    background: rgba(255, 255, 0, 0.1);
+    border: 1px solid #ff0;
+    box-shadow: 0 0 5px rgba(255, 255, 0, 0.3);
+}
+
+.status-bad {
+    color: #ff3333;
+    background: rgba(255, 51, 51, 0.1);
+    border: 1px solid #ff3333;
+    box-shadow: 0 0 5px rgba(255, 51, 51, 0.3);
+}
+
+.server-status {
+    font-size: 12px;
+    margin-bottom: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.server-status.online {
+    color: #0f0;
+    text-shadow: 0 0 5px rgba(0, 255, 0, 0.5);
+}
+
+.server-status.offline {
+    color: #ff3333;
+    text-shadow: 0 0 5px rgba(255, 51, 51, 0.5);
+}
+
+#issueList {
+    margin: 10px 0;
+    padding-left: 20px;
+    font-size: 13px;
+    color: #ffb3d9;
+}
+
+#issueList li {
+    margin-bottom: 6px;
+}
+
+#emailBox {
+    font-size: 12px;
+    margin: 10px 0;
+    color: #ff99cc;
+}
+
+#alternatives {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+#alternatives a {
+    color: #00ffff;
+    text-decoration: none;
+    font-weight: bold;
+    text-shadow: 0 0 3px rgba(0, 255, 255, 0.5);
+}
+
+#alternatives a:hover {
+    text-decoration: underline;
+    text-shadow: 0 0 8px rgba(0, 255, 255, 0.8);
+}
+
+.debug-info {
+    font-size: 10px;
+    color: #664d58;
+    margin-top: 15px;
+    text-align: center;
+    font-family: monospace;
+}
+
+.settings-panel {
+    margin-top: 12px;
+    border-top: 1px solid rgba(255, 0, 127, 0.2);
+    padding-top: 8px;
+    font-size: 11px;
+    color: #ff99cc;
+}
+
+.settings-panel summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #ff66b2;
+    padding: 4px 0;
+}
+
+.settings-panel summary:hover {
+    color: #ff99cc;
+}
+
+.settings-hint {
+    font-size: 10px;
+    color: #b3668c;
+    margin: 4px 0;
+}
+
+#affiliateSignupList {
+    padding-left: 16px;
+    margin: 4px 0;
+}
+
+#affiliateSignupList li {
+    margin: 2px 0;
+}
+
+#affiliateSignupList a {
+    color: #66ffcc;
+    font-size: 10px;
+    text-decoration: none;
+}
+
+#affiliateSignupList a:hover {
+    text-decoration: underline;
+    color: #99ffdd;
+}
+
+.footer-note {
+    margin-top: 14px;
+    font-size: 10px;
+    color: #4a2b38;
+    text-align: center;
+    border-top: 1px solid rgba(255, 0, 127, 0.1);
+    padding-top: 8px;
+}
+
+.footer-note a {
+    color: #664d58;
+    text-decoration: none;
+}
+
+.footer-note a:hover {
+    color: #ff66b2;
+}

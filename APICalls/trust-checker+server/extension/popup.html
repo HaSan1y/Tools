@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="style.css">
+    <title>Trust Checker</title>
+
+</head>
+
+<body>
+    <h3>Trust Check</h3>
+    <div id="serverStatus" class="server-status offline">Server: offline</div>
+    <button id="checkBtn">Check this site</button>
+    <div id="result"></div>
+    <div id="rating"></div>
+    <div id="communityConfidence" class="confidence-label">Community confidence: low</div>
+    <div id="alternatives"></div>
+
+    <div id="siteConfigSection">
+        <h4>
+            Site Configuration
+            <span id="confidenceInfo" class="tooltip-icon"
+                title="Confidence hint: this is a heuristic signal based on sampled browser metrics and page content. Complex pages can produce false positives or false negatives.">ⓘ</span>
+        </h4>
+        <div id="siteConfigBadge" class="status-badge status-medium">🟡 Mittel</div>
+        <ul id="issueList"></ul>
+        <div id="emailBox">Webmaster Email: <span id="webmasterEmail">Not found</span></div>
+        <button id="notifyWebmasterBtn" disabled>Send mail to webmaster</button>
+    </div>
+
+    <button id="thumbUp">👍 Trust</button>
+    <button id="thumbDwn">👎 Scam</button>
+
+    <div id="debugVoteInfo" class="debug-info"></div>
+
+    <details id="settingsPanel" class="settings-panel">
+        <summary>⚙️ Affiliate Setup</summary>
+        <p class="settings-hint">Sign up for these programs, then replace the IDs in <code>popup.js</code>:</p>
+        <ul id="affiliateSignupList"></ul>
+    </details>
+
+    <div class="footer-note">
+        Trust Checker v1.0 &middot; <a href="#" id="privacyLink">Privacy</a>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>
