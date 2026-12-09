@@ -1,0 +1,18 @@
+diff --git a/src/components/Hero.tsx b/src/components/Hero.tsx
+index 0000000..0000000 100644
+--- a/src/components/Hero.tsx
++++ b/src/components/Hero.tsx
+@@ -42,6 +42,12 @@
+             Listen Now
+           </a>
++          <a
++            href="https://payhip.com/b/l0rzA"
++            target="_blank"
++            rel="noopener noreferrer"
++            className="btn-primary"
++          >
++            Get the 13-track album · CHF 9.99
++          </a>
+           <a href="#releases" className="btn-ghost">
+             Explore Releases
+           </a>
