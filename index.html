@@ -188,6 +188,33 @@
          transition: transform 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
       }
 
+      .card[hidden] {
+         display: none;
+      }
+
+      .searching .grid {
+         grid-template-columns: 1fr;
+         gap: 8px;
+      }
+
+      .searching .card {
+         min-height: 0;
+         flex-direction: row;
+         align-items: center;
+         padding: 10px 14px;
+      }
+
+      .searching .card-desc,
+      .searching .card-meta,
+      .searching .actions {
+         display: none;
+      }
+
+      .searching .card-top {
+         width: 100%;
+         align-items: center;
+      }
+
       .card:hover {
          transform: translateY(-2px);
          border-color: rgba(55, 212, 164, 0.72);
@@ -342,8 +369,6 @@
          <div class="toolbar">
             <input class="search" id="search" type="search" placeholder="Search by name, platform, or category"
                autocomplete="off">
-            <a class="repo-link" href="https://github.com/HaSan1y/-browser-tools" target="_blank"
-               rel="noreferrer">GitHub Repository</a>
          </div>
          <div class="stats" id="stats"></div>
       </div>
@@ -570,6 +595,7 @@
 
       function filterCards(query) {
          const normalized = query.trim().toLowerCase();
+         document.querySelector("main").classList.toggle("searching", Boolean(normalized));
          let visible = 0;
          document.querySelectorAll(".card").forEach(card => {
             const match = !normalized || card.dataset.search.includes(normalized);
