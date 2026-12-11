@@ -1,0 +1,14 @@
+# Select this custom Blueprint path in Render: APICalls/trustChecker/render.yaml
+# This Free service is for a deployment preview only. Its SQLite data is ephemeral.
+services:
+  - type: web
+    name: APICalls
+    runtime: node
+    plan: free
+    rootDir: APICalls/trustChecker/server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_PATH
+        value: /tmp/trust-checker/data.db
