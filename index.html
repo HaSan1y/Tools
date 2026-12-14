@@ -480,7 +480,9 @@
             description: "Generate extension and site favicon sizes from a source image.",
             platforms: ["Chrome", "Firefox"],
             purchaseUrl: "https://hasan1y.gumroad.com/l/feqqun?utm_source=browser-tools&utm_medium=directory&utm_campaign=offline-favicon-kit",
-            purchaseLabel: "Offline Kit · CHF 9"
+            purchaseLabel: "Offline Kit · CHF 9",
+            detailsUrl: "/offline-favicon-kit/",
+            detailsLabel: "Offline Kit details"
          },
          {
             name: "Mobile Power Overlay",
@@ -580,6 +582,7 @@
             </div>
             <div class="actions">
                <a class="action primary" href="${sourceHref}" ${item.path.endsWith(".html") ? "" : 'target="_blank" rel="noreferrer"'}>${primaryLabel}</a>
+               ${item.detailsUrl ? `<a class="action" href="${item.detailsUrl}">${item.detailsLabel || "Details"}</a>` : ""}
                ${item.path.includes("@Browser-Extensions") ? `<a class="action" href="${downloadBase}" target="_blank" rel="noreferrer">ZIP</a>` : ""}
             </div>
          `;
