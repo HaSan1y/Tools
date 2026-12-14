@@ -49,20 +49,20 @@ function getCommunityStats(domain, callback) {
       "SELECT AVG(rating) AS communityRating, COUNT(*) AS votes FROM ratings WHERE url = ?",
       [domain],
       (err, row) => {
-      if (err) {
-         console.error("DB Error:", err);
-         return callback(err);
-      }
+         if (err) {
+            console.error("DB Error:", err);
+            return callback(err);
+         }
 
-      if (!row || row.votes === 0) {
-         return callback(null, { communityRating: null, votes: 0 });
-      }
+         if (!row || row.votes === 0) {
+            return callback(null, { communityRating: null, votes: 0 });
+         }
 
-      return callback(null, {
-         communityRating: Number(row.communityRating).toFixed(2),
-         votes: row.votes,
+         return callback(null, {
+            communityRating: Number(row.communityRating).toFixed(2),
+            votes: row.votes,
+         });
       });
-   });
 }
 
 app.get("/health", (_req, res) => {
