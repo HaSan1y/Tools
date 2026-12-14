@@ -250,6 +250,11 @@
          color: var(--warning);
       }
 
+      .badge.purchase {
+         border-color: rgba(55, 212, 164, 0.45);
+         color: var(--accent);
+      }
+
       .card-desc {
          margin: 12px 0 14px;
          color: var(--muted);
@@ -473,7 +478,9 @@
             name: "Hybrid Chrome + Firefox extension : online Favicon-Generator",
             path: "@Browser-Extensions/@CH@+@FF@/@Favicon-Generator/",
             description: "Generate extension and site favicon sizes from a source image.",
-            platforms: ["Chrome", "Firefox"]
+            platforms: ["Chrome", "Firefox"],
+            purchaseUrl: "https://hasan1y.gumroad.com/l/feqqun?utm_source=browser-tools&utm_medium=directory&utm_campaign=offline-favicon-kit",
+            purchaseLabel: "Offline Kit · CHF 9"
          },
          {
             name: "Mobile Power Overlay",
@@ -556,7 +563,7 @@
       function createCard(item) {
          const card = document.createElement("article");
          card.className = "card";
-         card.dataset.search = [item.name, item.description, item.badge, ...(item.platforms || [])].join(" ").toLowerCase();
+         card.dataset.search = [item.name, item.description, item.badge, item.purchaseLabel, ...(item.platforms || [])].join(" ").toLowerCase();
          const sourceHref = item.path.endsWith(".html") ? item.path : repoBase + item.path;
          const primaryLabel = item.path.endsWith(".html") ? "Open" : "Source";
 
@@ -564,6 +571,7 @@
             <div class="card-top">
                <h3 class="card-title"><a href="${sourceHref}" ${item.path.endsWith(".html") ? "" : 'target="_blank" rel="noreferrer"'}>${item.name}</a></h3>
                ${item.badge ? `<span class="badge ${item.badge.toLowerCase() === "pro" ? "pro" : ""}">${item.badge}</span>` : ""}
+               ${item.purchaseUrl ? `<a class="badge purchase" href="${item.purchaseUrl}" target="_blank" rel="sponsored nofollow noopener noreferrer">${item.purchaseLabel}</a>` : ""}
             </div>
             <p class="card-desc">${item.description}</p>
             <div class="card-meta">
