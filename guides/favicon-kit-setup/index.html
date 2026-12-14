@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prepare a logo, generate website and Manifest V3 extension icons offline, and place the exported files without replacing your existing manifest.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://browser-tools-six.vercel.app/guides/favicon-kit-setup/">
+  <title>Set Up Website and Extension Icons from One Logo | HaSan1y Tools</title>
+  <style>
+    :root{color-scheme:dark;--bg:#0b0f14;--panel:#111821;--line:#263445;--text:#edf4f8;--muted:#a9b8c4;--mint:#48ddb0;--blue:#91c3ff;--yellow:#f2cf78}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 78% 5%,#18342f 0,transparent 34rem),var(--bg);color:var(--text);font:17px/1.72 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--blue)}a:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}.shell{width:min(900px,calc(100% - 36px));margin:auto}
+    header{padding:24px 0;border-bottom:1px solid #ffffff16}.brand{color:var(--mint);font-size:.85rem;font-weight:750;letter-spacing:.08em;text-decoration:none;text-transform:uppercase}
+    main{padding:48px 0 72px}nav{font-size:.92rem;color:var(--muted)}h1{font-size:clamp(2.3rem,6vw,4rem);line-height:1.08;letter-spacing:-.035em;margin:.45em 0 .3em}h2{margin:2em 0 .45em;font-size:1.55rem;line-height:1.25}h3{margin:1.4em 0 .3em;font-size:1.12rem}p,li{max-width:74ch}p{margin:.8em 0}ul,ol{padding-left:1.4em}li{padding:.2em 0}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#18232b;border:1px solid var(--line);border-radius:5px;padding:.08em .28em}
+    .lede{color:var(--muted);font-size:1.12rem}.callout{border:1px solid var(--line);border-left:4px solid var(--mint);border-radius:12px;padding:16px 18px;background:#111821;margin:24px 0}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}.button{display:inline-flex;min-height:46px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:0 15px;text-decoration:none;font-weight:720}.button.primary{background:var(--mint);border-color:var(--mint);color:#07251c}.button.secondary{background:var(--panel)}footer{padding:24px 0 36px;border-top:1px solid #ffffff16;color:var(--muted);font-size:.9rem}
+  </style>
+</head>
+<body>
+<header><div class="shell"><a class="brand" href="/">HaSan1y Tools</a></div></header>
+<main class="shell">
+<nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/offline-favicon-kit/">Offline Favicon Kit</a> / Setup guide</nav>
+<article>
+<h1>Set Up Website and Extension Icons from One Logo</h1>
+<p class="lede">What the Offline Favicon Kit exports, how to prepare a source image, and where to place the generated files for a website or a Manifest V3 browser extension.</p>
+<div class="actions"><a class="button primary" href="https://hasan1y.gumroad.com/l/feqqun?utm_source=browser-tools&amp;utm_medium=guide&amp;utm_campaign=offline-favicon-kit" rel="sponsored nofollow noopener noreferrer" target="_blank">Get the Offline Favicon Kit — CHF 9</a><a class="button secondary" href="/offline-favicon-kit/">View the kit details</a></div>
+
+<h2>What the kit creates</h2>
+<p>The kit is a standalone HTML file. It exports one ZIP containing:</p>
+<ul>
+<li><code>favicon.ico</code> with 16, 32, and 48 pixel images.</li>
+<li>PNG files at 16, 32, 48, 128, 180, and 600 pixels. The 600 pixel PNG is an extra asset.</li>
+<li><code>website-head-snippet.txt</code> with sample HTML links for the ICO, a 32 pixel PNG, and a 180 pixel Apple touch icon.</li>
+<li><code>extension-icons-example.json</code> with a Manifest V3 <code>icons</code> example using 16, 32, 48, and 128 pixel files.</li>
+<li>A README with placement notes.</li>
+</ul>
+<p>The ICO is one file containing the 16, 32, and 48 pixel images. The PNGs are separate square files.</p>
+
+<h2>Prepare the source image</h2>
+<p>Use a PNG, JPEG, or WebP image. Keep the important part of the logo near the centre: the tool makes a square centre crop, so details close to the left or right edge can be cut off. Preview the crop before exporting.</p>
+<p>The image must be no larger than 12 MiB and 25 megapixels (width multiplied by height). These limits are independent: a file can be under 12 MiB and still exceed the pixel limit. If the tool rejects it, resize the image or save a smaller copy locally, then try that copy. The original file is not changed.</p>
+<p>For the clearest small icons, start with a clean, high-resolution logo with simple shapes and good contrast. A detailed full-width banner is usually a poor source for a tiny square icon; prepare a compact logo first.</p>
+
+<h2>Generate the files</h2>
+<ol>
+<li>Download and extract the ZIP. Open <code>Favicon-Kit.html</code> in Chrome or another Chromium browser.</li>
+<li>Choose the local PNG, JPEG, or WebP image. The page previews the centre crop and output sizes.</li>
+<li>Check that the mark is centred and recognizable at the smallest preview sizes.</li>
+<li>Choose <strong>Download icon ZIP</strong>. The browser saves another ZIP containing the generated files and examples.</li>
+</ol>
+<div class="callout"><strong>Local processing:</strong> The selected image is processed in the browser. The kit does not require an account, extension installation, or internet connection, and it does not upload the image.</div>
+
+<h2>Add the website files</h2>
+<p>For a basic website setup, copy <code>favicon.ico</code>, <code>icon-32.png</code>, and <code>icon-180.png</code> beside the site’s HTML files. Open <code>website-head-snippet.txt</code> and copy the link elements into the document’s <code>&lt;head&gt;</code>. If the icons live in another folder, update the sample paths to match their location.</p>
+<p>Keep the rest of the page’s <code>&lt;head&gt;</code> intact. The generated snippet adds icon links; it does not configure your site, build process, or deployment.</p>
+
+<h2>Add the extension files</h2>
+<p>Copy the icon files into the extension folder containing <code>manifest.json</code>. Open <code>extension-icons-example.json</code> and merge its <code>icons</code> property into your existing manifest. Do not replace the whole manifest with the example: it contains only the icons setting, not the extension name, version, permissions, or other configuration.</p>
+<p>The example references 16, 32, 48, and 128 pixel files. Check that each referenced filename exists and that the path matches the manifest. The kit does not edit or package the extension for you.</p>
+
+<h2>Before publishing</h2>
+<ul><li>Confirm that the smallest icon still reads clearly.</li><li>Check the generated filenames against the HTML snippet or manifest paths.</li><li>Keep a copy of your original logo and existing manifest.</li><li>Preview the site or extension using the files you plan to publish.</li></ul>
+<p>The kit creates local icon files and examples. It does not change your website, submit an extension, or guarantee how a browser or store will display or approve the result.</p>
+
+<div class="actions"><a class="button primary" href="https://hasan1y.gumroad.com/l/feqqun?utm_source=browser-tools&amp;utm_medium=guide&amp;utm_campaign=offline-favicon-kit" rel="sponsored nofollow noopener noreferrer" target="_blank">Get the kit — CHF 9</a><a class="button secondary" href="https://github.com/HaSan1y/-browser-tools/tree/main/@Browser-Extensions/@CH@+@FF@/@Favicon-Generator/" rel="noopener noreferrer" target="_blank">See the free Favicon Generator</a></div>
+</article>
+</main>
+<footer><div class="shell">Part of <a href="/">HaSan1y Tools</a>. <a href="/offline-favicon-kit/">Offline Favicon Kit details</a>. Product sold through Gumroad.</div></footer>
+</body>
+</html>
+
