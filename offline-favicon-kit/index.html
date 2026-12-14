@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Create a real favicon.ico and six PNG sizes from one image. An offline HTML tool for websites and browser extensions; no upload or account needed.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://browser-tools-six.vercel.app/offline-favicon-kit/">
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="Offline Favicon Kit: ICO + PNG Icons">
+  <meta property="og:description" content="Make favicon files locally from one logo. Export a true ICO, six PNG sizes, and copyable setup examples.">
+  <meta property="og:url" content="https://browser-tools-six.vercel.app/offline-favicon-kit/">
+  <title>Offline Favicon Kit: Export ICO + PNG Icons</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0b0f14; --panel:#111821; --line:#263445; --text:#edf4f8; --muted:#a9b8c4; --mint:#48ddb0; --blue:#91c3ff; --yellow:#f2cf78; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:radial-gradient(ellipse at 78% 5%, #18342f 0, transparent 34rem),var(--bg); color:var(--text); font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif; }
+    a { color:inherit; }
+    a:focus-visible { outline:3px solid var(--yellow); outline-offset:3px; }
+    .shell { width:min(1060px,calc(100% - 36px)); margin:auto; }
+    header { padding:28px 0; border-bottom:1px solid #ffffff16; }
+    .brand { color:var(--mint); font-size:.82rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase; text-decoration:none; }
+    main { padding:58px 0 72px; }
+    .hero { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(230px,.8fr); gap:42px; align-items:center; }
+    .eyebrow { color:var(--mint); font-size:.8rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase; }
+    h1 { max-width:720px; margin:12px 0 16px; font-size:clamp(2.5rem,7vw,4.6rem); line-height:1.02; letter-spacing:-.04em; }
+    .lede { max-width:650px; color:var(--muted); font-size:1.16rem; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:26px; }
+    .button { display:inline-flex; min-height:48px; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:10px; padding:0 17px; text-decoration:none; font-weight:750; }
+    .button.buy { border-color:var(--mint); background:var(--mint); color:#07251c; }
+    .button.free { background:var(--panel); }
+    .price-note { margin:12px 0 0; color:var(--muted); font-size:.88rem; }
+    .visual { display:grid; min-height:270px; place-items:center; border:1px solid var(--line); border-radius:24px; background:linear-gradient(145deg,#14232c,#10171f); }
+    .icon-grid { display:grid; grid-template-columns:repeat(3,54px); gap:12px; transform:rotate(-5deg); }
+    .icon-grid span { display:grid; width:54px; height:54px; place-items:center; border:1px solid #48ddb077; border-radius:14px; background:#48ddb018; color:var(--mint); font-weight:850; font-size:1.2rem; }
+    .icon-grid span:nth-child(2),.icon-grid span:nth-child(6) { color:var(--blue); border-color:#91c3ff77; background:#91c3ff18; }
+    .icon-grid span:nth-child(4) { color:var(--yellow); border-color:#f2cf7877; background:#f2cf7818; }
+    .trust { display:flex; flex-wrap:wrap; gap:9px; margin-top:30px; }
+    .trust span { border:1px solid var(--line); border-radius:999px; padding:6px 11px; color:var(--muted); font-size:.85rem; }
+    section { margin-top:70px; }
+    h2 { margin:0 0 18px; font-size:clamp(1.55rem,3vw,2.15rem); line-height:1.2; }
+    .features { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .feature { border:1px solid var(--line); border-radius:15px; padding:20px; background:#111821cc; }
+    .feature h3 { margin:0 0 8px; font-size:1.05rem; }
+    .feature p { margin:0; color:var(--muted); }
+    .steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; counter-reset:step; }
+    .step { border-top:2px solid #48ddb077; padding:15px 4px 0; color:var(--muted); }
+    .step::before { counter-increment:step; content:"0" counter(step); display:block; margin-bottom:8px; color:var(--mint); font-weight:800; }
+    .faq { max-width:760px; }
+    details { border-top:1px solid var(--line); padding:16px 0; }
+    summary { cursor:pointer; font-weight:720; }
+    details p { margin:10px 0 0; color:var(--muted); }
+    .final { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:22px; border:1px solid var(--line); border-radius:18px; padding:24px; background:var(--panel); }
+    .final p { margin:6px 0 0; color:var(--muted); }
+    footer { padding:26px 0 38px; border-top:1px solid #ffffff16; color:var(--muted); font-size:.88rem; }
+    footer a { color:var(--blue); }
+    @media (max-width:760px) { .hero { grid-template-columns:1fr; gap:26px; } .visual { min-height:190px; } .features,.steps { grid-template-columns:1fr; } main { padding-top:40px; } section { margin-top:54px; } }
+  </style>
+</head>
+<body>
+  <header><div class="shell"><a class="brand" href="/">HaSan1y Tools</a></div></header>
+  <main class="shell">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">Offline web tool · CHF 9</p>
+        <h1>Make a favicon kit from one image</h1>
+        <p class="lede">Create a real <code>favicon.ico</code>, six PNG icon sizes, and ready-to-copy setup examples in one small HTML tool.</p>
+        <div class="actions">
+          <a class="button buy" href="https://hasan1y.gumroad.com/l/feqqun?utm_source=browser-tools&amp;utm_medium=landing-page&amp;utm_campaign=offline-favicon-kit" rel="sponsored nofollow noopener noreferrer" target="_blank">Get the offline kit — CHF 9</a>
+          <a class="button free" href="https://github.com/HaSan1y/-browser-tools/tree/main/@Browser-Extensions/@CH@+@FF@/@Favicon-Generator/" rel="noopener noreferrer" target="_blank">See the free Favicon Generator</a>
+        </div>
+        <p class="price-note">One-time purchase. No subscription, account, or upload required.</p>
+        <div class="trust" aria-label="Product details"><span>PNG, JPG, or WebP</span><span>Up to 12 MB</span><span>Runs in Chromium</span></div>
+      </div>
+      <div class="visual" role="img" aria-label="A group of favicon tiles in several colors and sizes">
+        <div class="icon-grid" aria-hidden="true"><span>F</span><span>F</span><span>F</span><span>F</span><span>F</span><span>F</span></div>
+      </div>
+    </div>
+
+    <section aria-labelledby="included">
+      <h2 id="included">What the kit exports</h2>
+      <div class="features">
+        <article class="feature"><h3>A proper favicon file</h3><p>One <code>favicon.ico</code> containing 16, 32, and 48 pixel images.</p></article>
+        <article class="feature"><h3>Six ready-to-use PNGs</h3><p>Sizes: 16, 32, 48, 128, 180, and 600 pixels.</p></article>
+        <article class="feature"><h3>Setup examples</h3><p>Copyable HTML links, a Manifest V3 icons example, and a short README.</p></article>
+      </div>
+    </section>
+
+    <section aria-labelledby="how">
+      <h2 id="how">Use it in three steps</h2>
+      <div class="steps">
+        <div class="step">Download and extract the ZIP.</div>
+        <div class="step">Open <code>Favicon-Kit.html</code> in Chrome or another Chromium browser.</div>
+        <div class="step">Choose a local image, preview the square centre crop, and export the ZIP.</div>
+      </div>
+    </section>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Common questions</h2>
+      <details><summary>Does my image get uploaded?</summary><p>No. The tool runs locally in your browser and does not upload your image.</p></details>
+      <details><summary>What image formats can I choose?</summary><p>PNG, JPG, or WebP images up to 12 MB.</p></details>
+      <details><summary>Does it install an extension?</summary><p>No. It is a standalone HTML file. There is no account or Developer Mode setup.</p></details>
+      <details><summary>What does the CHF 9 purchase include?</summary><p>The offline HTML tool and its export/setup files listed above, delivered as a ZIP.</p></details>
+    </section>
+
+    <section class="final" aria-label="Get the Offline Favicon Kit">
+      <div><h2>Need favicon files without an upload?</h2><p>Keep the image on your computer and build the files locally.</p></div>
+      <a class="button buy" href="https://hasan1y.gumroad.com/l/feqqun?utm_source=browser-tools&amp;utm_medium=landing-page&amp;utm_campaign=offline-favicon-kit" rel="sponsored nofollow noopener noreferrer" target="_blank">Get the kit — CHF 9</a>
+    </section>
+  </main>
+  <footer><div class="shell">Part of <a href="/">HaSan1y Tools</a>. The linked product is sold through Gumroad.</div></footer>
+</body>
+</html>
