@@ -141,22 +141,10 @@ h4 {
     color: #ff99cc;
 }
 
-#alternatives {
+#communityWarning {
     margin-top: 10px;
     font-size: 13px;
     line-height: 1.4;
-}
-
-#alternatives a {
-    color: #00ffff;
-    text-decoration: none;
-    font-weight: bold;
-    text-shadow: 0 0 3px rgba(0, 255, 255, 0.5);
-}
-
-#alternatives a:hover {
-    text-decoration: underline;
-    text-shadow: 0 0 8px rgba(0, 255, 255, 0.8);
 }
 
 .debug-info {
@@ -184,32 +172,6 @@ h4 {
 
 .settings-panel summary:hover {
     color: #ff99cc;
-}
-
-.settings-hint {
-    font-size: 10px;
-    color: #b3668c;
-    margin: 4px 0;
-}
-
-#affiliateSignupList {
-    padding-left: 16px;
-    margin: 4px 0;
-}
-
-#affiliateSignupList li {
-    margin: 2px 0;
-}
-
-#affiliateSignupList a {
-    color: #66ffcc;
-    font-size: 10px;
-    text-decoration: none;
-}
-
-#affiliateSignupList a:hover {
-    text-decoration: underline;
-    color: #99ffdd;
 }
 
 .footer-note {

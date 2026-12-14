@@ -1,8 +1,8 @@
-﻿{
+{
   "manifest_version": 3,
   "name": "Trust Checker",
-  "version": "1.0.0",
-  "description": "Auto generierte Chrome Extension",
+  "version": "1.1.0",
+  "description": "View simple on-device page signals and community ratings. Not a security scanner.",
   "action": {
     "default_popup": "popup.html"
   },
@@ -14,12 +14,12 @@
     "scripting"
   ],
   "host_permissions": [
-    "http://localhost:3000/*"
+    "http://127.0.0.1:10000/*"
   ],
-   "icons": {
-      "16": "16.png",
-      "48": "48.png",
-      "128": "128.png"
-   },
-   "author": "https://github.com/HaSan1y"
+  "icons": {
+    "16": "16.png",
+    "48": "48.png",
+    "128": "128.png"
+  },
+  "author": "https://github.com/HaSan1y"
 }

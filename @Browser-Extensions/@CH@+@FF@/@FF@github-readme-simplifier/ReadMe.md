@@ -102,4 +102,4 @@
 **Model auto-detection**
 
 **License**
-**MIT (or your chosen license)**
+**Personal use only.**

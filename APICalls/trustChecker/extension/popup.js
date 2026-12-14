@@ -1,62 +1,57 @@
-const API_BASE = "http://localhost:3000";
+const API_BASE = globalThis.TRUST_CHECKER_API_BASE || "http://127.0.0.1:10000";
 const MIN_VOTES_FOR_WARNING = 3;
 const LOW_RATING_THRESHOLD = 0.4;
 let detectedWebmasterEmail = null;
 
-const AFFILIATE_PROGRAMS = {
-  vpn: {
-    name: "NordVPN",
-    url: "https://go.nordvpn.net/aff_c?offer_id=15&aff_id=YOUR_NORDVPN_AFF_ID&url_id=YOUR_URL_ID",
-    description: "Browse safely with a premium VPN",
-    commission: "Up to 100% + 30% recurring",
-    signup: "https://nordvpn.com/affiliate/",
-  },
-  hosting1: {
-    name: "SiteGround",
-    url: "https://www.siteground.com/affiliates/YOUR_SITEGROUND_AFF_ID",
-    description: "Reliable hosting for your next project",
-    commission: "$50-$100/sale, paid weekly",
-    signup: "https://www.siteground.com/affiliate/signup.htm",
-  },
-  hosting2: {
-    name: "Hostinger",
-    url: "https://www.hostinger.com/YOUR_HOSTINGER_REF",
-    description: "Affordable hosting to build your own site",
-    commission: "60% per sale",
-    signup: "https://www.hostinger.com/affiliate",
-  },
-  hosting3: {
-    name: "GreenGeeks",
-    url: "https://greengeeks.com/YOUR_GREENGEEKS_REF",
-    description: "Eco-friendly web hosting alternative",
-    commission: "Up to $100/sale",
-    signup: "https://greengeeks.com/affiliates",
-  },
-  security: {
-    name: "ExpressVPN",
-    url: "https://www.expressvpn.com/refer-a-friend/YOUR_REF_CODE",
-    description: "Stay private and secure online",
-    commission: "Flat rate per sale",
-    signup: "https://www.expressvpn.com/affiliate",
-  },
-  builder: {
-    name: "Squarespace",
-    url: "https://www.squarespace.com/YOUR_SQUARESPACE_REF",
-    description: "Build a professional website easily",
-    commission: "$100-$200/sale",
-    signup: "https://www.squarespace.com/affiliate-program",
-  },
-};
+const PAYMENT_RELATED_TERMS = [
+    "subscribe",
+    "premium",
+    "buy",
+    "unlock",
+    "trial",
+    "credit card",
+];
 
-function pickAffiliate(warningType) {
-  const pool = {
-    PAID: ["vpn", "security", "builder"],
-    TIME_WASTER: ["hosting1", "hosting2", "hosting3"],
-    COMMUNITY: ["hosting1", "hosting2", "hosting3", "vpn"],
-  };
-  const keys = pool[warningType] || pool.COMMUNITY;
-  const key = keys[Math.floor(Math.random() * keys.length)];
-  return AFFILIATE_PROGRAMS[key];
+const ENGAGEMENT_PHRASES = [
+    "infinite scroll",
+    "recommended for you",
+    "you might also like",
+    "trending",
+    "watch next",
+];
+
+function classifyPageLocally(text, url) {
+    try {
+        const parsed = new URL(url);
+        if (!["http:", "https:"].includes(parsed.protocol)) {
+            throw new Error("Unsupported page URL");
+        }
+    } catch {
+        return { paymentCues: [], engagementCues: [] };
+    }
+
+    const normalizedText = String(text || "").toLowerCase();
+    const paymentCues = PAYMENT_RELATED_TERMS.filter((phrase) =>
+        normalizedText.includes(phrase),
+    );
+    const engagementCues = ENGAGEMENT_PHRASES.filter((signal) =>
+        normalizedText.includes(signal),
+    );
+
+    return {
+        paymentCues,
+        engagementCues,
+    };
+}
+
+function getSiteOrigin(value) {
+    try {
+        const parsed = new URL(value);
+        if (!["http:", "https:"].includes(parsed.protocol)) return null;
+        return parsed.origin;
+    } catch {
+        return null;
+    }
 }
 
 function getCommunityConfidence(votes) {
@@ -126,9 +121,9 @@ function renderSiteQuality(severity, issues) {
     const badge = document.getElementById("siteConfigBadge");
     const issueList = document.getElementById("issueList");
     const labels = {
-        ok: "🟢 Grün = OK",
-        medium: "🟡 Mittel",
-        bad: "🔴 Problematisch",
+        ok: "🟢 No obvious issue",
+        medium: "🟡 Some signals",
+        bad: "🔴 Several signals",
     };
 
     badge.className = `status-badge status-${severity}`;
@@ -137,7 +132,7 @@ function renderSiteQuality(severity, issues) {
 
     if (!issues.length) {
         const li = document.createElement("li");
-        li.innerText = "No obvious performance/configuration issues found.";
+        li.innerText = "No listed page signals were found in this sample.";
         issueList.appendChild(li);
         return;
     }
@@ -157,48 +152,21 @@ function updateWebmasterEmail(email) {
     button.disabled = !detectedWebmasterEmail;
 }
 
-function renderAffiliateWarning(data, alternativesDiv) {
+function renderCommunityWarning(data, communityWarningDiv) {
     const votes = Number.isFinite(data.votes) ? data.votes : 0;
     const communityRating = data.communityRating !== null && data.communityRating !== undefined
         ? Number(data.communityRating)
         : null;
     const lowCommunityScore = communityRating !== null && communityRating <= LOW_RATING_THRESHOLD;
     const badByCommunity = votes >= MIN_VOTES_FOR_WARNING && lowCommunityScore;
-    const badByClassifier = data.result === "PAID" || data.verdict === "TIME_WASTER";
 
-    if (!(badByCommunity || badByClassifier)) {
-        alternativesDiv.replaceChildren();
+    if (!badByCommunity) {
+        communityWarningDiv.replaceChildren();
         return;
     }
 
-    let warningType = "COMMUNITY";
-    if (data.result === "PAID") warningType = "PAID";
-    if (data.verdict === "TIME_WASTER") warningType = "TIME_WASTER";
-
-    const aff = pickAffiliate(warningType);
-
-    const reason = badByCommunity
-        ? `Community warning (${votes} votes, rating ${communityRating.toFixed(2)}).`
-        : `Automated warning (${data.verdict || data.result}).`;
-
-    alternativesDiv.replaceChildren();
-
-    const warningText = document.createTextNode(`⚠️ ${reason}`);
-    const br1 = document.createElement("br");
-    const tryText = document.createTextNode(`👉 ${aff.description}: `);
-    const link = document.createElement("a");
-    link.href = aff.url;
-    link.target = "_blank";
-    link.textContent = aff.name;
-    const br2 = document.createElement("br");
-    const commissionNote = document.createTextNode(`(We may earn from partners)`);
-
-    alternativesDiv.appendChild(warningText);
-    alternativesDiv.appendChild(br1);
-    alternativesDiv.appendChild(tryText);
-    alternativesDiv.appendChild(link);
-    alternativesDiv.appendChild(br2);
-    alternativesDiv.appendChild(commissionNote);
+    communityWarningDiv.replaceChildren();
+    communityWarningDiv.textContent = `Community caution: ${votes} user-submitted votes average ${communityRating.toFixed(2)}. This can be inaccurate.`;
 }
 
 document.getElementById("notifyWebmasterBtn").addEventListener("click", async () => {
@@ -225,8 +193,8 @@ document.getElementById("thumbDwn").addEventListener("click", async () => {
 document.getElementById("checkBtn").addEventListener("click", async () => {
     const resultDiv = document.getElementById("result");
     const ratingDiv = document.getElementById("rating");
-    const alternativesDiv = document.getElementById("alternatives");
-    alternativesDiv.replaceChildren();
+    const communityWarningDiv = document.getElementById("communityWarning");
+    communityWarningDiv.replaceChildren();
     ratingDiv.innerText = "";
     updateCommunityConfidence(0);
     resultDiv.innerText = "Checking...";
@@ -235,13 +203,18 @@ document.getElementById("checkBtn").addEventListener("click", async () => {
 
     const isServerOnline = await checkServerOnline();
     if (!isServerOnline) {
-        resultDiv.innerText = "Server is offline. Start backend on localhost:3000.";
+        resultDiv.innerText = `API is offline. Check ${API_BASE}.`;
         return;
     }
 
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tab?.id || !tab?.url) {
         resultDiv.innerText = "No active tab available";
+        return;
+    }
+    const siteOrigin = getSiteOrigin(tab.url);
+    if (!siteOrigin) {
+        resultDiv.innerText = "This page type is not supported.";
         return;
     }
 
@@ -310,39 +283,48 @@ document.getElementById("checkBtn").addEventListener("click", async () => {
             }
 
             const pageData = results[0].result;
-            const html = pageData.text;
+            const pageText = pageData.text;
             const issues = [];
             const metrics = pageData.metrics || {};
 
             if ((metrics.imageCandidates || 0) + (metrics.videoCandidates || 0) > 2) {
-                issues.push("Unoptimized pictures/videos");
+                issues.push("Several large images or videos may load eagerly");
             }
             if ((metrics.longTaskCount || 0) > 0) {
-                issues.push("Long Tasks detected");
+                issues.push("Long-running main-thread tasks were reported");
             }
             if ((metrics.totalElements || 0) > 3000) {
-                issues.push("Too many DOM queries");
+                issues.push("Very large document (over 3,000 elements)");
             }
             if ((metrics.timerLikeScripts || 0) > 3) {
-                issues.push("Too many timers");
+                issues.push("Multiple inline scripts mention timer APIs");
             }
             if ((metrics.heavyScriptBytes || 0) > 1_500_000) {
-                issues.push("Heavy scripts");
+                issues.push("Downloaded scripts exceed 1.5 MB");
             }
 
             const severity = issues.length >= 3 ? "bad" : issues.length > 0 ? "medium" : "ok";
             renderSiteQuality(severity, issues);
             updateWebmasterEmail(pageData.email);
 
-            try {
-                const data = await requestJson("/check", { text: html, url: tab.url });
+            const localResult = classifyPageLocally(pageText, tab.url);
 
-                resultDiv.innerText = `Result: ${data.result}`;
+            try {
+                const communityData = await requestJson("/check", { url: siteOrigin });
+                const data = { ...localResult, ...communityData };
+
+                const paymentSummary = data.paymentCues.length
+                    ? `Payment-related terms spotted: ${data.paymentCues.join(", ")}.`
+                    : "No listed payment-related terms spotted.";
+                const engagementSummary = data.engagementCues.length
+                    ? ` Engagement phrases spotted: ${data.engagementCues.join(", ")}.`
+                    : "";
+                resultDiv.innerText = paymentSummary + engagementSummary;
                 ratingDiv.innerText = formatCommunityText(data);
                 updateCommunityConfidence(Number.isFinite(data.votes) ? data.votes : 0);
-                renderAffiliateWarning(data, alternativesDiv);
+                renderCommunityWarning(data, communityWarningDiv);
                 if ((data.votes || 0) >= MIN_VOTES_FOR_WARNING && Number(data.communityRating) <= LOW_RATING_THRESHOLD) {
-                    resultDiv.innerText = "⚠️🚨 Users warn about this site.";
+                    resultDiv.innerText = `${resultDiv.innerText} Community caution: multiple user votes were negative.`;
                 }
             } catch (err) {
                 resultDiv.innerText = `Check failed: ${err.message}`;
@@ -354,10 +336,15 @@ document.getElementById("checkBtn").addEventListener("click", async () => {
 window.rate = async (value) => {
     const ratingDiv = document.getElementById("rating");
     const resultDiv = document.getElementById("result");
-    const alternativesDiv = document.getElementById("alternatives");
+    const communityWarningDiv = document.getElementById("communityWarning");
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     if (!tab?.url) {
         resultDiv.innerText = "No active tab available";
+        return;
+    }
+    const siteOrigin = getSiteOrigin(tab.url);
+    if (!siteOrigin) {
+        resultDiv.innerText = "This page type is not supported.";
         return;
     }
 
@@ -368,37 +355,30 @@ window.rate = async (value) => {
             return;
         }
         const rateData = await requestJson("/rate", {
-            url: tab.url,
+            url: siteOrigin,
             rating: value,
         });
 
         ratingDiv.innerText = "Vote saved ✅";
-        let data = {
+        const data = {
             communityRating: rateData.communityRating,
             votes: rateData.votes,
             result: "FREE",
             verdict: "FREE",
         };
 
-        try {
-            const checkData = await requestJson("/check", { text: "manual-check", url: tab.url });
-            data = checkData;
-        } catch {
-            // Keep showing community rating from /rate even if /check fails.
-        }
-
         ratingDiv.innerText = formatCommunityText(data);
         updateCommunityConfidence(Number.isFinite(data.votes) ? data.votes : 0);
-        renderAffiliateWarning(data, alternativesDiv);
+        renderCommunityWarning(data, communityWarningDiv);
         if ((data.votes || 0) >= MIN_VOTES_FOR_WARNING && Number(data.communityRating) <= LOW_RATING_THRESHOLD) {
-            resultDiv.innerText = "⚠️🚨 Users warn about this site.";
+            resultDiv.innerText = "Community caution: multiple user votes were negative.";
         } else {
             resultDiv.innerText = "Vote recorded successfully.";
         }
         
         const debugVoteInfo = document.getElementById("debugVoteInfo");
         if (debugVoteInfo && rateData.domain) {
-            debugVoteInfo.textContent = `Last vote response: ${rateData.domain} / ${rateData.votes} / ${rateData.communityRating}`;
+            debugVoteInfo.textContent = `Last community vote: ${rateData.domain} / ${rateData.votes} / ${rateData.communityRating}`;
         }
     } catch (err) {
         ratingDiv.innerText = `Vote failed: ${err.message}`;
@@ -406,25 +386,4 @@ window.rate = async (value) => {
 
 };
 
-function renderAffiliateSignupList() {
-    const list = document.getElementById("affiliateSignupList");
-    if (!list) return;
-    for (const key in AFFILIATE_PROGRAMS) {
-        const prog = AFFILIATE_PROGRAMS[key];
-        const li = document.createElement("li");
-        const link = document.createElement("a");
-        link.href = prog.signup;
-        link.target = "_blank";
-        link.textContent = `${prog.name} - ${prog.commission}`;
-        li.appendChild(link);
-        list.appendChild(li);
-    }
-}
-
-document.getElementById("privacyLink")?.addEventListener("click", (e) => {
-    e.preventDefault();
-    chrome.tabs.create({ url: "https://github.com/HaSan1y" });
-});
-
-renderAffiliateSignupList();
 checkServerOnline();

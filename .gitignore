@@ -1,0 +1,20 @@
+old.zip
+.vscode
+
+yuckinstaller
+.vs
+bin/
+obj/
+*.md
+*.png
+
+*.txt
+*.log
+
+gravityorbitdrift-workshop
+gravityorbitdrift-workshop/output/gravityorbitdrift-orbital-instrumentals-13-track-private.zip
+output
+*.mp4
+*.mp3
+*csv
+neuer ordner

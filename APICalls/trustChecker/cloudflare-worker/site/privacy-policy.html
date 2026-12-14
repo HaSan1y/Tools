@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Trust Checker Privacy Policy</title>
+  <style>
+    :root{color-scheme:light;--ink:#17202f;--muted:#48566c;--line:#d5dce6;--accent:#075fc7;--draft:#fff1c2}
+    *{box-sizing:border-box}body{margin:0;background:#f6f8fb;color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+    main{width:min(820px,calc(100% - 32px));margin:36px auto 80px}h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.15}h2{font-size:1.35rem;margin:2rem 0 .5rem}p,li{color:var(--muted)}a{color:var(--accent)}.draft{border:1px solid #9b7520;background:var(--draft);border-radius:10px;padding:12px 16px;margin-bottom:24px;color:#3c2d00}
+  </style>
+</head>
+<body>
+<main>
+  <div class="draft"><strong>Private draft.</strong> This page is not ready for publication.</div>
+  <h1>Trust Checker Privacy Policy</h1>
+  <p>Effective date: December 11, 2026</p>
+  <p>Trust Checker provides on-device page indicators and optional community ratings for a website domain.</p>
+
+  <h2>Information processed on your device</h2>
+  <p>When you choose <strong>Check this site</strong>, the extension reads visible page text, a detected webmaster email address, and a small set of browser measurements. It analyzes these locally to show text cues and page indicators. Page text, email addresses, and measurements are not sent to the Trust Checker API or stored by the extension.</p>
+  <p>If you choose <strong>Send mail to webmaster</strong>, the extension opens your email application with the detected address and current page URL in a draft. You decide whether to send it.</p>
+
+  <h2>Information sent to the API</h2>
+  <p>Opening the extension popup checks the API health endpoint and does not include the current site's domain.</p>
+  <p>When you choose <strong>Check this site</strong>, the extension sends the site's origin (scheme and hostname) to look up community ratings. Page paths, query parameters, fragments, page text, and detected email addresses are not included.</p>
+  <p>When you submit a rating, the extension sends the site's origin and your selected rating (1 or 0). The API normalizes the hostname and stores the domain, rating, and timestamp in a Cloudflare D1 database configured for the EU jurisdiction. Votes remain stored until removed by the operator. There is no account, unique voter identifier, self-service deletion, or automatic expiry. Because no voter identifier is retained, an individual rating cannot be separated from other votes for that domain; a deletion request may require removing that domain's vote history.</p>
+
+  <h2>Hosting and sharing</h2>
+  <p>The API runs on Cloudflare Workers and stores ratings in Cloudflare D1. The application does not store request IP addresses in the database or write them to application logs. Cloudflare may process network and service information to operate and secure its infrastructure. Worker observability and log persistence are disabled.</p>
+  <p>If you submit a message through the seller's contact form, Payhip processes the details you provide. Trust Checker does not use analytics, advertising, affiliate tracking, or sell data.</p>
+
+  <h2>Your choices</h2>
+  <p>Page analysis runs when you click <strong>Check this site</strong>. Sending a domain for community lookup occurs as part of that check. Submitting a rating is optional. You can remove the extension to stop these requests.</p>
+
+  <h2>Contact and deletion requests</h2>
+  <p>For questions or privacy requests, use the seller's <a href="https://payhip.com/sale4u/contact" rel="noopener">contact form</a>. Payhip processes the information submitted through that form. Because votes cannot be linked to a person, the operator may need to remove all rating history for the specified domain.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If the extension's data practices or hosting provider change, this policy and the Chrome Web Store data declarations will be updated before the new behavior is released.</p>
+</main>
+</body>
+</html>

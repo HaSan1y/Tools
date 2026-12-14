@@ -12,40 +12,44 @@
 
 <body>
     <h3>Trust Check</h3>
+    <p class="footer-note">Heuristic only, not a security scan. Page text is analyzed locally; the API receives the site origin for community ratings.</p>
     <div id="serverStatus" class="server-status offline">Server: offline</div>
     <button id="checkBtn">Check this site</button>
     <div id="result"></div>
     <div id="rating"></div>
     <div id="communityConfidence" class="confidence-label">Community confidence: low</div>
-    <div id="alternatives"></div>
+    <div id="communityWarning"></div>
 
     <div id="siteConfigSection">
         <h4>
-            Site Configuration
+            Page indicators
             <span id="confidenceInfo" class="tooltip-icon"
-                title="Confidence hint: this is a heuristic signal based on sampled browser metrics and page content. Complex pages can produce false positives or false negatives.">ⓘ</span>
+                title="These are rough browser measurements. They do not indicate whether a site is safe, and results vary by page, browser, and load state.">ⓘ</span>
         </h4>
-        <div id="siteConfigBadge" class="status-badge status-medium">🟡 Mittel</div>
+        <div id="siteConfigBadge" class="status-badge status-medium">🟡 Some signals</div>
         <ul id="issueList"></ul>
         <div id="emailBox">Webmaster Email: <span id="webmasterEmail">Not found</span></div>
         <button id="notifyWebmasterBtn" disabled>Send mail to webmaster</button>
     </div>
 
-    <button id="thumbUp">👍 Trust</button>
-    <button id="thumbDwn">👎 Scam</button>
+    <button id="thumbUp">👍 Looks okay</button>
+    <button id="thumbDwn">👎 Looks suspicious</button>
 
     <div id="debugVoteInfo" class="debug-info"></div>
 
-    <details id="settingsPanel" class="settings-panel">
-        <summary>⚙️ Affiliate Setup</summary>
-        <p class="settings-hint">Sign up for these programs, then replace the IDs in <code>popup.js</code>:</p>
-        <ul id="affiliateSignupList"></ul>
+    <details class="settings-panel">
+        <summary>Privacy details</summary>
+        <p>Page text and detected email addresses are processed in your browser. When you check a page or submit a vote, only its site origin (scheme and hostname) is sent to the Trust Checker API. A vote stores the normalized domain, your 0/1 rating, and a timestamp in Cloudflare D1 in the EU. Votes have no automatic expiry; the operator can remove the vote history for a domain.</p>
+        <p>The API has no account or voter identifier, so individual ratings cannot be separated. Community votes can be inaccurate or manipulated. Cloudflare may process standard connection data; the API does not store request IP addresses.</p>
+        <p>We use site origins and optional ratings only to provide the extension's community-rating feature. We do not sell this data or use it for advertising or unrelated purposes. Cloudflare processes API requests as the service provider.</p>
+        <p><a href="https://trust-checker-api.hadirekt.workers.dev/privacy" target="_blank" rel="noopener">Read the full privacy policy</a></p>
     </details>
 
     <div class="footer-note">
-        Trust Checker v1.0 &middot; <a href="#" id="privacyLink">Privacy</a>
+        Trust Checker v1.1.0
     </div>
 
+    <script src="config.js"></script>
     <script src="popup.js"></script>
 </body>
 
