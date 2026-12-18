@@ -1,0 +1,10 @@
+globalThis.CleanCopy = (() => {
+ const defaults={mode:'clean',auto:false,entities:true,invisible:true,spaces:true,blank:true,markdown:false,emoji:false,tracking:false,lines:true};
+ const presets={plain:{entities:false,invisible:false,spaces:false,blank:false,markdown:false,emoji:false,tracking:false,lines:true},clean:{...defaults},ai:{...defaults,markdown:true,tracking:true}};
+ function clean(text,o){let s=String(text); if(o.entities) s=s.replace(/&(?:#x[0-9a-f]+|#\d+|nbsp|amp|lt|gt|quot|apos);/gi,m=>{let k=m.slice(1,-1).toLowerCase();if(k[0]==='#'){let n=k[1]==='x'?parseInt(k.slice(2),16):Number(k.slice(1));return n>0&&n<=0x10ffff&&!(n>=0xd800&&n<=0xdfff)?String.fromCodePoint(n):m}return ({nbsp:' ',amp:'&',lt:'<',gt:'>',quot:'"',apos:"'"})[k]??m});
+ if(o.invisible)s=s.replace(/[\u200B\u2060\uFEFF\u00AD]/g,'');
+ if(o.markdown)s=s.replace(/^ {0,3}#{1,6}\s+/gm,'').replace(/\*\*([^*\n]+)\*\*|__([^_\n]+)__/g,(_,a,b)=>a??b).replace(/\[([^\]\n]+)\]\((https?:\/\/[^\s)]+)\)/g,'$1 ($2)').replace(/^\s*>[ \t]?/gm,'');
+ if(o.emoji)s=s.replace(/(?:\p{Regional_Indicator}{2}|[0-9#*]\uFE0F?\u20E3|\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})*(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})*)*)/gu,'');
+ if(o.tracking)s=s.replace(/https?:\/\/[^\s<>"']+/g,m=>{let tail=m.match(/[.,;!?)]*$/)[0], raw=m.slice(0,m.length-tail.length);try{let u=new URL(raw), changed=false;for(let k of [...u.searchParams.keys()])if(/^utm_/i.test(k)||/^(fbclid|gclid|dclid|msclkid|igshid|mc_cid|mc_eid)$/i.test(k)){u.searchParams.delete(k);changed=true}return (changed?u.href:raw)+tail}catch{return m}});
+ if(o.spaces)s=s.replace(/[ \t\u00a0]+/g,' ').replace(/^ +| +$/gm,'');if(o.blank)s=s.replace(/(?:\r?\n){3,}/g,'\n\n');if(!o.lines)s=s.replace(/\s*\r?\n\s*/g,' ');return s;}
+ return {defaults,presets,clean};})();

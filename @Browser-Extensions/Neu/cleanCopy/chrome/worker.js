@@ -1,0 +1,1 @@
+importScripts('clean.js','background.js');
